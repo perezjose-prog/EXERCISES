@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Irregular Verbs Portal</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .role-selector {
+            background-color: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .role-btn {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .role-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 700px;
+            transition: all 0.3s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .student-badge {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .teacher-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .sentence-row {
+            background-color: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .sentence {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .verb-hint {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        input[type="text"] {
+            padding: 6px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            width: 140px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .student-feedback {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .student-feedback.correct {
+            color: var(--success-color);
+        }
+
+        .student-feedback.incorrect {
+            color: var(--error-color);
+        }
+
+        .input-correct {
+            border-color: var(--success-color) !important;
+            background-color: #ecfdf5;
+        }
+
+        .input-incorrect {
+            border-color: var(--error-color) !important;
+            background-color: #fef2f2;
+        }
+
+        /* Teacher View styles */
+        .teacher-info {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .teacher-answer-box {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            border: 1px dashed #cbd5e1;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        .result-banner {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .student-only, .teacher-only {
+            display: none;
+        }
+
+        /* Views management */
+        body[data-role="student"] .student-only { display: block; }
+        body[data-role="teacher"] .teacher-only { display: block; }
+    </style>
+</head>
+<body data-role="student">
+
+    <!-- Selector de Rol para pruebas o uso conjunto -->
+    <div class="role-selector">
+        <button class="role-btn active" id="btn-student" onclick="setRole('student')">Vista Alumno 🎒</button>
+        <button class="role-btn" id="btn-teacher" onclick="setRole('teacher')">Vista Maestro 👨‍🏫</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 id="title-text">Irregular Verbs Exercise</h1>
+            <span id="role-badge" class="badge student-badge">Modo Alumno</span>
+        </header>
+
+        <!-- Sección de Oraciones -->
+        <div id="quiz-container">
+            <!-- Pregunta 1 -->
+            <div class="sentence-row">
+                <div class="sentence">
+                    <span>1. Yesterday, I</span>
+                    <input type="text" id="q1" data-answer="went" class="quiz-input" autocomplete="off" placeholder="...">
+                    <span>to the park.</span>
+                    <span class="verb-hint">(go)</span>
+                </div>
+                <div class="student-feedback" id="feedback-q1"></div>
+                <!-- Información visible solo por el maestro -->
+                <div class="teacher-only teacher-answer-box">
+                    <strong>Respuesta correcta:</strong> <code class="verb-hint">went</code><br>
+                    <strong>Intento del alumno:</strong> <span id="student-try-q1">Sin intentar</span>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="sentence-row">
+                <div class="sentence">
+                    <span>2. She</span>
+                    <input type="text" id="q2" data-answer="ate" class="quiz-input" autocomplete="off" placeholder="...">
+                    <span>a delicious pizza for lunch.</span>
+                    <span class="verb-hint">(eat)</span>
+                </div>
+                <div class="student-feedback" id="feedback-q2"></div>
+                <div class="teacher-only teacher-answer-box">
+                    <strong>Respuesta correcta:</strong> <code class="verb-hint">ate</code><br>
+                    <strong>Intento del alumno:</strong> <span id="student-try-q2">Sin intentar</span>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="sentence-row">
+                <div class="sentence">
+                    <span>3. We</span>
+                    <input type="text" id="q3" data-answer="had" class="quiz-input" autocomplete="off" placeholder="...">
+                    <span>a great time at the party.</span>
+                    <span class="verb-hint">(have)</span>
+                </div>
+                <div class="student-feedback" id="feedback-q3"></div>
+                <div class="teacher-only teacher-answer-box">
+                    <strong>Respuesta correcta:</strong> <code class="verb-hint">had</code><br>
+                    <strong>Intento del alumno:</strong> <span id="student-try-q3">Sin intentar</span>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="sentence-row">
+                <div class="sentence">
+                    <span>4. They</span>
+                    <input type="text" id="q4" data-answer="saw" class="quiz-input" autocomplete="off" placeholder="...">
+                    <span>a beautiful rainbow this morning.</span>
+                    <span class="verb-hint">(see)</span>
+                </div>
+                <div class="student-feedback" id="feedback-q4"></div>
+                <div class="teacher-only teacher-answer-box">
+                    <strong>Respuesta correcta:</strong> <code class="verb-hint">saw</code><br>
+                    <strong>Intento del alumno:</strong> <span id="student-try-q4">Sin intentar</span>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="sentence-row">
+                <div class="sentence">
+                    <span>5. My father</span>
+                    <input type="text" id="q5" data-answer="bought" class="quiz-input" autocomplete="off" placeholder="...">
+                    <span>a new car last week.</span>
+                    <span class="verb-hint">(buy)</span>
+                </div>
+                <div class="student-feedback" id="feedback-q5"></div>
+                <div class="teacher-only teacher-answer-box">
+                    <strong>Respuesta correcta:</strong> <code class="verb-hint">bought</code><br>
+                    <strong>Intento del alumno:</strong> <span id="student-try-q5">Sin intentar</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secciones exclusivas de Alumno -->
+        <div class="student-only">
+            <div class="actions">
+                <button class="btn-secondary" onclick="resetQuiz()">Reiniciar</button>
+                <button class="btn-primary" onclick="submitStudentAnswers()">Enviar y Calificar</button>
+            </div>
+            <div class="result-banner" id="student-result-banner"></div>
+        </div>
+
+        <!-- Secciones exclusivas de Maestro -->
+        <div class="teacher-only">
+            <div class="teacher-info">
+                <strong>Consola del Docente:</strong> Aquí puedes monitorear el desempeño global del alumno en tiempo real con las respuestas exactas que ingresó.
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div>Puntuación Alumno</div>
+                    <div class="stat-val" id="teacher-score">0 / 5</div>
+                </div>
+                <div class="stat-card">
+                    <div>Efectividad</div>
+                    <div class="stat-val" id="teacher-percentage">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Guardar las respuestas del alumno en un objeto global simulando persistencia local
+        const studentAnswersData = {
+            answers: {},
+            submitted: false,
+            score: 0
+        };
+
+        const questionsList = ['q1', 'q2', 'q3', 'q4', 'q5'];
+
+        // Cambiar entre interfaces de Alumno y Maestro
+        function setRole(role) {
+            document.body.setAttribute('data-role', role);
+            
+            const btnStudent = document.getElementById('btn-student');
+            const btnTeacher = document.getElementById('btn-teacher');
+            const badge = document.getElementById('role-badge');
+            const title = document.getElementById('title-text');
+
+            if (role === 'student') {
+                btnStudent.classList.add('active');
+                btnTeacher.classList.remove('active');
+                badge.className = 'badge student-badge';
+                badge.innerText = 'Modo Alumno';
+                title.innerText = 'Irregular Verbs Exercise';
+                
+                // Habilitar campos
+                if (!studentAnswersData.submitted) {
+                    toggleInputs(false);
+                }
+            } else {
+                btnStudent.classList.remove('active');
+                btnTeacher.classList.add('active');
+                badge.className = 'badge teacher-badge';
+                badge.innerText = 'Modo Maestro';
+                title.innerText = 'Panel de Control Docente';
+                
+                // En modo maestro bloqueamos los inputs para evitar alteración accidental
+                toggleInputs(true);
+                updateTeacherPanel();
+            }
+        }
+
+        // Habilitar/Deshabilitar inputs
+        function toggleInputs(disabled) {
+            questionsList.forEach(id => {
+                document.getElementById(id).disabled = disabled;
+            });
+        }
+
+        // Alumno envía sus respuestas
+        function submitStudentAnswers() {
+            let correctCount = 0;
+            studentAnswersData.submitted = true;
+
+            questionsList.forEach(id => {
+                const inputElement = document.getElementById(id);
+                const feedbackElement = document.getElementById('feedback-' + id);
+                const userAnswer = inputElement.value.trim().toLowerCase();
+                const correctAnswer = inputElement.getAttribute('data-answer');
+
+                // Guardamos la respuesta ingresada
+                studentAnswersData.answers[id] = userAnswer;
+
+                feedbackElement.style.display = 'block';
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    feedbackElement.innerHTML = '¡Correcto!  ✨';
+                    feedbackElement.className = 'student-feedback correct';
+                    inputElement.className = 'quiz-input input-correct';
+                } else {
+                    // El alumno SOLO ve que se equivocó, NO la respuesta correcta
+                    feedbackElement.innerHTML = 'Incorrecto. ❌';
+                    feedbackElement.className = 'student-feedback incorrect';
+                    inputElement.className = 'quiz-input input-incorrect';
+                }
+            });
+
+            studentAnswersData.score = correctCount;
+
+            // Bloquear campos al enviar para que no modifique
+            toggleInputs(true);
+
+            // Mostrar el resultado global al alumno
+            const banner = document.getElementById('student-result-banner');
+            banner.style.display = 'block';
+            if (correctCount === questionsList.length) {
+                banner.style.backgroundColor = '#ecfdf5';
+                banner.style.color = '#065f46';
+                banner.innerHTML = `¡Excelente! Puntuación perfecta: ${correctCount}/${questionsList.length} 🎉`;
+            } else {
+                banner.style.backgroundColor = '#fef2f2';
+                banner.style.color = '#991b1b';
+                banner.innerHTML = `Completado. Tu puntuación es: ${correctCount}/${questionsList.length}. ¡Sigue practicando!`;
+            }
+
+            // Actualizar panel de docente en segundo plano
+            updateTeacherPanel();
+        }
+
+        // Maestro ve los intentos exactos y la respuesta correcta
+        function updateTeacherPanel() {
+            questionsList.forEach(id => {
+                const userAnswer = studentAnswersData.answers[id] || '';
+                const displaySpan = document.getElementById('student-try-' + id);
+                
+                if (studentAnswersData.submitted) {
+                    displaySpan.innerHTML = userAnswer === '' ? '<em style="color:#991b1b;">(Dejó en blanco)</em>' : `<strong style="color: #4b5563;">"${userAnswer}"</strong>`;
+                } else if (userAnswer !== '') {
+                    displaySpan.innerHTML = `"${userAnswer}" <em style="color: #ea580c;">(Borrador - no enviado)</em>`;
+                } else {
+                    displaySpan.innerHTML = '<em>Sin intentar</em>';
+                }
+            });
+
+            // Actualizar tarjetas de estadísticas
+            document.getElementById('teacher-score').innerText = `${studentAnswersData.score} / ${questionsList.length}`;
+            const percentage = (studentAnswersData.score / questionsList.length) * 100;
+            document.getElementById('teacher-percentage').innerText = `${percentage}%`;
+        }
+
+        // Monitorear cambios de texto por si el maestro entra a ver un borrador
+        questionsList.forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                studentAnswersData.answers[id] = e.target.value.trim().toLowerCase();
+            });
+        });
+
+        // Reiniciar ejercicio para volver a intentar
+        function resetQuiz() {
+            studentAnswersData.submitted = false;
+            studentAnswersData.score = 0;
+            studentAnswersData.answers = {};
+
+            questionsList.forEach(id => {
+                const input = document.getElementById(id);
+                const feedback = document.getElementById('feedback-' + id);
+                input.value = '';
+                input.className = 'quiz-input';
+                input.disabled = false;
+                feedback.innerHTML = '';
+                feedback.style.display = 'none';
+            });
+
+            document.getElementById('student-result-banner').style.display = 'none';
+            updateTeacherPanel();
+        }
+    </script>
+</body>
+</html>
